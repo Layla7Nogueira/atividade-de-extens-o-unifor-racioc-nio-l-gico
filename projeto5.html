@@ -1,0 +1,68 @@
+
+
+<script>
+// ATIVIDADE DE EXTENSÃO - RACIOCÍNIO LÓGICO ALGORÍTMICO
+//Elaborar um programa de Javascript que calcule a média simples vetorial, ordenar corretamente o vetor média e apresentar a quantidade de alunos aprovados e reprovados.
+
+//PASSO 1 - Ler um vetor com as notas da avaliação 1 e outro com as notas da avaliação 2. 
+var total_alunos = 10 
+var av1 = []
+var av2 = []
+var media = []
+
+//Estrutura de repetição
+for (var i = 0; i < total_alunos; i++) {
+  av1[i] = Math.random() * 10  
+  av2[i] = Math.random() * 10  
+}
+
+// Calculo da média
+for (var i = 0; i < total_alunos; i++) {
+  media[i] = (av1[i] + av2[i]) / 2
+}
+
+// Ordenando a ordem dos vetores utilizando o método bolha
+for (var i = 0; i < total_alunos - 1; i++) {
+  for (var j = 0; j < total_alunos - 1 - i; j++) {
+    if (media[j] > media[j + 1]) {
+      var aux = media[j]
+      media[j] = media[j + 1]
+      media[j + 1] = aux
+    }
+  }
+}
+
+// Informando a quantidade de alunos que foram aprovados e reprovados (considerando o critério de aprovação uma média superior a 5,0 pontos)
+var alunos_aprovados = 0
+var alunos_reprovados = 0
+
+for (var i = 0; i < total_alunos; i++) {
+  if (media[i] >= 5) {
+    alunos_aprovados++
+  } else {
+    alunos_reprovados++
+  }
+}
+
+// Apresentações dos resultados utilizando o comando document.write.
+document.write("<br><strong>>>>>>>>>>>>>>>>>>>>RESULTADOS>>>>>>>>>>>>>>>>>>>>>>>>></strong><br>")
+for (var i = 0; i < total_alunos; i++) {
+  document.write(
+    " Aluno: " + (i + 1) +
+    " Av1: " + av1[i].toFixed(2) +
+    " Av2: " + av2[i].toFixed(2) +
+    " Média: " + media[i].toFixed(2) +
+    "<br>"
+  )
+}
+
+document.write("<br><strong>\>>>>>>>>>>>>>>>>>>>>MÉDIAS ORDENADAS>>>>>>>>>>>>>>>>>>></strong><br>")
+for (var i = 0; i < total_alunos; i++) {
+  document.write((i + 1) + " - Média: " + media[i].toFixed(2) + "<br>")
+}
+
+document.write("<br><strong>>>>>>>>>>>>Quantidade de Aprovados/Reprovados>>>>>>>>>>>>>></strong><br>")
+document.write("Quantidade de alunos aprovados: " + alunos_aprovados + "<br>")
+document.write("Quantidade de alunos reprovados: " + alunos_reprovados + "<br>")
+
+</script>
