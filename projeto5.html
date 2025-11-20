@@ -1,68 +1,66 @@
-
-
 <script>
-// ATIVIDADE DE EXTENSÃO - RACIOCÍNIO LÓGICO ALGORÍTMICO
+
 //Elaborar um programa de Javascript que calcule a média simples vetorial, ordenar corretamente o vetor média e apresentar a quantidade de alunos aprovados e reprovados.
 
-//PASSO 1 - Ler um vetor com as notas da avaliação 1 e outro com as notas da avaliação 2. 
-var total_alunos = 10 
-var av1 = []
-var av2 = []
-var media = []
 
-//Estrutura de repetição
-for (var i = 0; i < total_alunos; i++) {
-  av1[i] = Math.random() * 10  
-  av2[i] = Math.random() * 10  
+var totalAlunos = Number(prompt("Digite a quantidade de alunos que deseja incluir"))
+var notas1 = []
+var notas2 = []
+var medias = []
+var aprovados = 0
+var reprovados = 0
+
+// Inserir notas
+for (let i = 0; i < totalAlunos; i++) {
+    notas1[i] = Number(prompt("Nota AV1 do aluno " + (i+1)))
+    notas2[i] = Number(prompt("Nota AV2 do aluno " + (i+1)))
 }
 
-// Calculo da média
-for (var i = 0; i < total_alunos; i++) {
-  media[i] = (av1[i] + av2[i]) / 2
+// Calcular média
+for (let i = 0; i < totalAlunos; i++) {
+    medias[i] = (notas1[i] + notas2[i]) / 2
 }
 
-// Ordenando a ordem dos vetores utilizando o método bolha
-for (var i = 0; i < total_alunos - 1; i++) {
-  for (var j = 0; j < total_alunos - 1 - i; j++) {
-    if (media[j] > media[j + 1]) {
-      var aux = media[j]
-      media[j] = media[j + 1]
-      media[j + 1] = aux
+// Utilizando método bolha
+for (let i = 0; i < totalAlunos; i++) {
+    for (let j = 0; j < totalAlunos - 1; j++) {
+        if (medias[j] > medias[j+1]) {
+            let troca = medias[j]
+            medias[j] = medias[j+1]
+            medias[j+1] = troca
+        }
     }
-  }
 }
 
-// Informando a quantidade de alunos que foram aprovados e reprovados (considerando o critério de aprovação uma média superior a 5,0 pontos)
-var alunos_aprovados = 0
-var alunos_reprovados = 0
-
-for (var i = 0; i < total_alunos; i++) {
-  if (media[i] >= 5) {
-    alunos_aprovados++
-  } else {
-    alunos_reprovados++
-  }
+// Informar a quantidade de alunos que foram aprovados e reprovados 
+for (let i = 0; i < totalAlunos; i++) {
+    if (medias[i] > 5) {
+        aprovados++
+    } else {
+        reprovados++
+    }
 }
 
-// Apresentações dos resultados utilizando o comando document.write.
-document.write("<br><strong>>>>>>>>>>>>>>>>>>>>RESULTADOS>>>>>>>>>>>>>>>>>>>>>>>>></strong><br>")
-for (var i = 0; i < total_alunos; i++) {
-  document.write(
-    " Aluno: " + (i + 1) +
-    " Av1: " + av1[i].toFixed(2) +
-    " Av2: " + av2[i].toFixed(2) +
-    " Média: " + media[i].toFixed(2) +
-    "<br>"
-  )
+// Apresentação dos resultados utilizando o comando document.write
+document.write("<h3>>>>>>>>>>>>>>RESULTADOS>>>>>>>>>>>>></h3>")
+for (let i = 0; i < totalAlunos; i++) {
+    document.write(
+        "Aluno " + (i+1) +
+        " - AV1: " + notas1[i] +
+        " | AV2: " + notas2[i] +
+        " | Media: " + medias[i].toFixed(1) + "<br>"
+    )
 }
 
-document.write("<br><strong>\>>>>>>>>>>>>>>>>>>>>MÉDIAS ORDENADAS>>>>>>>>>>>>>>>>>>></strong><br>")
-for (var i = 0; i < total_alunos; i++) {
-  document.write((i + 1) + " - Média: " + media[i].toFixed(2) + "<br>")
+document.write("<br><h3>>>>>>>>>>>>MÉDIAS ORDENADAS>>>>>>>>>>>>>></h3>")
+for (let i = 0; i < totalAlunos; i++) {
+    document.write((i+1) + "º: " + medias[i].toFixed(2) + "<br>")
 }
 
-document.write("<br><strong>>>>>>>>>>>>Quantidade de Aprovados/Reprovados>>>>>>>>>>>>>></strong><br>")
-document.write("Quantidade de alunos aprovados: " + alunos_aprovados + "<br>")
-document.write("Quantidade de alunos reprovados: " + alunos_reprovados + "<br>")
+document.write("<br><h3>>>>>>>>>>>>QUANTIDADE DE ALUNOS APROVADOS/REPROVADOS>>>>>>>>>></h3>")
+document.write("Aprovados: " + aprovados + "<br>")
+document.write("Reprovados: " + reprovados + "<br>")
 
 </script>
+
+
